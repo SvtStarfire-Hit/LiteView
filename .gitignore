@@ -1,0 +1,26 @@
+# Build outputs
+/build/
+/out/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# CodeGraph index
+/.codegraph/
+
+# Local test tool downloads (Pillow / ffmpeg)
+/samples/_tools/
+
+# Test artifacts
+/test_shots/
+/test_data/
+__pycache__/
+*.pyc
+*.log
