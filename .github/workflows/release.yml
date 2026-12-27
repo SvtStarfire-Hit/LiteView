@@ -1,0 +1,45 @@
+name: Create Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > release-notes.md <<'EOF'
+          LiteView 1.1.0 — 轻量、快速、无广告的 Windows 图片 / 动图 / 短视频查看器。
+
+          ## 特性
+          - 支持 JPG / PNG / GIF / WebP / BMP / TIFF / ICO，以及动画 GIF / WebP。
+          - 支持 WebM（VP8/VP9 + Opus）与常见 MP4（H.264 + AAC），使用 Windows 系统解码组件。
+          - 单个约 432 KB 的原生 C++ 可执行文件，静态链接 CRT，无需安装运行时。
+          - 适应窗口 / 实际大小 / 缩放 / 平移、全屏、幻灯片、窗口置顶、拖放打开、文件夹打开。
+          - 复制图片 / 路径、删除到回收站、右键菜单与完整快捷键（F1 查看帮助）。
+          - 深色界面，Direct2D + DirectWrite + WIC + Media Foundation。
+
+          ## 运行环境
+          - Windows 10 1809+ / Windows 11 x64。
+          - WebM 播放依赖系统 Media Foundation WebM 组件；HEVC、AV1、AC-3 等 MP4 编码需要系统已安装对应解码器或扩展。
+          - 音频输出到系统默认播放设备。
+
+          ## 文件
+          - `LiteView.exe` — 可执行程序，下载后直接运行。
+          - 源码与完整说明：https://github.com/SvtStarfire-Hit/LiteView
+
+          SHA-256：`1E64351E5809D9BBB6615BA3D83B522BE206DD5B8A61832184D54E208A6B9D2C`
+          EOF
+          gh release create "${GITHUB_REF_NAME}" dist/LiteView.exe \
+            --title "LiteView ${GITHUB_REF_NAME}" \
+            --notes-file release-notes.md \
+            --verify-tag
